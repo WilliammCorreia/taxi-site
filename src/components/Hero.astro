@@ -3,11 +3,21 @@ import { site } from '../config/site.ts';
 import { atCity } from '../lib/format.ts';
 import CallButton from './CallButton.astro';
 import RouteMap from './RouteMap.astro';
+
+const title = `Taxi ${atCity(site.city)} et ${site.hub}`;
 ---
 
 <section class="hero">
   <div class="copy">
-    <h1>Taxi longue distance {atCity(site.city)} et {site.hub}</h1>
+    <h1>
+      {
+        title.split(' ').map((word) => (
+          <>
+            <span>{word}</span>{' '}
+          </>
+        ))
+      }
+    </h1>
     <p>
       Aéroports, gares, hôpitaux et province. Départ de {site.city} et des environs, ou de plus loin
       sur réservation.
@@ -29,6 +39,11 @@ import RouteMap from './RouteMap.astro';
 </section>
 
 <style>
+  /* Un nom de commune ne se coupe pas au tiret */
+  h1 span {
+    white-space: nowrap;
+  }
+
   .hero {
     display: grid;
     border-bottom: 1px solid var(--rule);

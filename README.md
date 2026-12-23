@@ -1,6 +1,6 @@
 # Site taxi
 
-Site vitrine d'un taxi longue distance dans les Yvelines. Un seul objectif : faire appeler.
+Site vitrine d'un taxi dans les Yvelines. Un seul objectif : faire appeler.
 Astro et TypeScript, HTML statique, aucun JavaScript envoyé au visiteur.
 
 ## Démarrer
