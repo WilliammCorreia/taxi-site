@@ -1,71 +1,59 @@
 ---
-const questions = [
-  { label: 'D’où vous partez', example: 'Une adresse, un hôtel, une sortie de gare' },
-  { label: 'Où vous allez', example: 'L’adresse, ou le terminal pour un avion' },
-  { label: 'Quand', example: 'Tout de suite, ou le jour et l’heure voulus' },
-  { label: 'Combien vous êtes', example: 'Jusqu’à 4 passagers, et le nombre de valises' },
-];
+import { site } from '../config/site.ts';
+import { formatPhone } from '../lib/format.ts';
 ---
 
-<section class="band" id="reserver">
-  <div class="inner">
-    <div>
-      <h2>Réserver en un appel</h2>
-      <p>
-        Pas de compte ni d’application. Voici ce que je vous demanderai au téléphone. Je vous
-        confirme la course avant de raccrocher.
-      </p>
-    </div>
-    <dl>
-      {
-        questions.map(({ label, example }) => (
-          <div>
-            <dt>{label}</dt>
-            <dd>{example}</dd>
-          </div>
-        ))
-      }
-    </dl>
+<section class="band tinted columns" id="reservation">
+  <div>
+    <h2>Réservation</h2>
+    <p>
+      Par téléphone au <strong class="phone">{formatPhone(site.phone)}</strong>, {site.hours.label}.
+      Pour un vol matinal ou un long trajet, réservez de préférence la veille.
+    </p>
+    <p>À préparer avant l’appel :</p>
+    <ul>
+      <li>les adresses de départ et d’arrivée ;</li>
+      <li>la date et l’heure souhaitées ;</li>
+      <li>le numéro de vol ou de train ;</li>
+      <li>le nombre de passagers et de bagages.</li>
+    </ul>
+  </div>
+  <div id="tarifs">
+    <h2>Tarifs</h2>
+    <p>
+      Le prix est calculé au taximètre, selon les tarifs réglementés fixés par arrêté préfectoral.
+    </p>
+    <p>
+      Pour un aéroport ou un long trajet, une estimation vous est donnée par téléphone avant la
+      réservation.
+    </p>
+    <p>Paiement par carte bancaire ou en espèces. Reçu remis sur demande.</p>
   </div>
 </section>
 
 <style>
-  .inner {
+  .columns {
     display: grid;
-    gap: 2.5rem;
+    gap: 2.75rem 4rem;
   }
 
-  p {
-    margin-top: 1.1rem;
-    max-width: 42ch;
+  h2 {
+    margin-bottom: 1rem;
+  }
+
+  ul {
+    margin-top: 0.4rem;
+    padding-left: 1.2rem;
+    list-style: disc;
+  }
+
+  li::marker {
     color: var(--ink-soft);
   }
 
-  dl > div {
-    padding-block: 1.15rem;
-    border-top: 1px solid var(--line);
-  }
-
-  dl > div:last-child {
-    border-bottom: 1px solid var(--line);
-  }
-
-  dt {
-    font-size: 1.35rem;
-    font-weight: 720;
-    font-stretch: 104%;
-    line-height: 1.25;
-  }
-
-  dd {
-    margin-top: 0.2rem;
-    color: var(--ink-soft);
-  }
-
-  @media (min-width: 60rem) {
-    .inner {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: 5rem;
+  @media (min-width: 48rem) {
+    .columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

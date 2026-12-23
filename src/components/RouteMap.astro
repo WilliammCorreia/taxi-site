@@ -1,0 +1,129 @@
+---
+/** Les trajets routiers réels au départ de Bazoches, sur le contour des départements. */
+import { destinationGroups, origin } from '../config/destinations.ts';
+import { site } from '../config/site.ts';
+import routes from '../data/routes.json';
+import { regionalMap, type Route } from '../lib/map.ts';
+
+const { width, height, project, toPath } = regionalMap;
+
+const drawn = destinationGroups
+  .flatMap(({ destinations }) => destinations)
+  .flatMap(({ id, position, map }) => {
+    const route = (routes as Route[]).find((candidate) => candidate.id === id);
+    return map && route ? [{ ...map, km: route.km, path: toPath(route.line), point: project(position) }] : [];
+  });
+
+const [originX, originY] = project(origin);
+---
+
+<svg
+  viewBox={`0 0 ${width} ${height.toFixed(0)}`}
+  preserveAspectRatio="xMinYMid slice"
+  role="img"
+  aria-label={`Carte des trajets au départ de ${site.city} : ${drawn.map(({ label, km }) => `${label}, ${km} km`).join(' ; ')}.`}
+>
+  <image href="/carte-fond.svg" width={width} height={height}></image>
+  <g class="casing">{drawn.map(({ path }) => <path d={path} />)}</g>
+  <g class="road">{drawn.map(({ path }) => <path d={path} />)}</g>
+
+  {
+    drawn.map(({ label, km, side, point: [x, y] }) => (
+      <g class={side} style={`transform: translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`}>
+        <circle r="4.5" />
+        <text>
+          <tspan class="name">{label}</tspan>
+          <tspan class="km" dx="3">{`${km} km`}</tspan>
+        </text>
+      </g>
+    ))
+  }
+
+  <g class="origin" style={`transform: translate(${originX.toFixed(1)}px, ${originY.toFixed(1)}px)`}>
+    <circle r="8"></circle>
+    <text>{site.city}</text>
+  </g>
+</svg>
+
+<style>
+  svg {
+    width: 100%;
+    height: 100%;
+    font-size: 15px;
+  }
+
+  path {
+    fill: none;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  .casing {
+    stroke: #fff;
+    stroke-width: 6;
+  }
+
+  .road {
+    stroke: #3d5f9b;
+    stroke-width: 2.5;
+  }
+
+  circle {
+    fill: #fff;
+    stroke: var(--navy);
+    stroke-width: 2.5;
+  }
+
+  text {
+    fill: var(--ink);
+    stroke: #f3f4f6;
+    stroke-width: 4;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    text-anchor: start;
+    transform: translate(0.7em, 0.33em);
+  }
+
+  .name {
+    font-weight: 600;
+  }
+
+  .km {
+    fill: var(--ink-soft);
+  }
+
+  .left text {
+    text-anchor: end;
+    transform: translate(-0.7em, 0.33em);
+  }
+
+  .above text {
+    text-anchor: middle;
+    transform: translate(0, -0.8em);
+  }
+
+  .above-right text {
+    transform: translate(-0.4em, -0.8em);
+  }
+
+  .origin circle {
+    fill: var(--navy);
+    stroke: #fff;
+    stroke-width: 3;
+  }
+
+  .origin text {
+    fill: var(--navy);
+    font-size: 1.15em;
+    font-weight: 700;
+    text-anchor: end;
+    transform: translate(-0.8em, -0.5em);
+  }
+
+  /* La carte rétrécit sur petit écran, pas la taille de lecture */
+  @media (max-width: 75.99rem) {
+    svg {
+      font-size: 23px;
+    }
+  }
+</style>

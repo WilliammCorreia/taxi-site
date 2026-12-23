@@ -34,7 +34,11 @@ export interface SiteConfig {
     name: string;
     experience: string;
   };
-  vehicle: string;
+  vehicle: {
+    model: string;
+    type: string;
+    passengers: number;
+  };
   legal: {
     /** Dénomination exacte au registre du commerce. */
     company: string;
@@ -46,7 +50,7 @@ export interface SiteConfig {
     vat: string;
     /** Représentant légal, responsable du contenu du site. */
     director: string;
-    /** Hébergeur du site : nom, adresse, téléphone. */
+    /** Hébergeur du site : nom, adresse et téléphone. */
     host: string;
     /** Médiateur de la consommation : nom et site web. */
     mediator: string;
@@ -81,14 +85,18 @@ export const site: SiteConfig = {
   ],
   phone: '0607620067',
   hours: {
-    label: 'Disponible 24 h/24',
+    label: '24 h/24',
     schema: 'Mo-Su 00:00-23:59',
   },
   driver: {
     name: 'Carlos Correia',
     experience: 'plus de 30 ans',
   },
-  vehicle: 'BYD Sealion 7',
+  vehicle: {
+    model: 'BYD Sealion 7',
+    type: 'SUV 100 % électrique',
+    passengers: 4,
+  },
   legal: {
     company: 'TAXI CORREIA CARLOS',
     form: 'SARL',
@@ -97,7 +105,7 @@ export const site: SiteConfig = {
     rcs: '834 760 555 RCS Versailles',
     vat: todo('numéro de TVA (calculé depuis le SIREN, à confirmer)', 'FR85 834 760 555'),
     director: 'Carlos Da Balinha Correia, gérant',
-    host: todo('hébergeur', 'Nom, adresse et téléphone de l’hébergeur'),
+    host: 'OVH SAS, 2 rue Kellermann, 59100 Roubaix, téléphone 1007',
     mediator: todo('médiateur de la consommation', 'Nom et site web du médiateur'),
   },
 };

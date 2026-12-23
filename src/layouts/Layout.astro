@@ -1,9 +1,10 @@
 ---
-import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/source-sans-3';
 import '../styles/global.css';
-import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import font from '@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url';
 import CallButton from '../components/CallButton.astro';
 import { missingFields, site } from '../config/site.ts';
+import { formatPhone, toInternationalPhone } from '../lib/format.ts';
 import { localBusiness, toJsonLd } from '../lib/structured-data.ts';
 
 interface Props {
@@ -14,6 +15,14 @@ interface Props {
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const isDraft = missingFields.length > 0;
+const phoneLink = `tel:${toInternationalPhone(site.phone)}`;
+
+const links = [
+  { href: '/#destinations', label: 'Destinations' },
+  { href: '/#medical', label: 'Transport médical' },
+  { href: '/#chauffeur', label: 'Véhicule' },
+  { href: '/#reservation', label: 'Réservation et tarifs' },
+];
 ---
 
 <!doctype html>
@@ -27,8 +36,8 @@ const isDraft = missingFields.length > 0;
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
-    <meta name="theme-color" content="#0a4590" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#14284b" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
@@ -45,22 +54,20 @@ const isDraft = missingFields.length > 0;
   <body>
     <a class="skip" href="#contenu">Aller au contenu</a>
 
-    {
-      isDraft && (
-        <p class="draft">Aperçu : il reste des informations à compléter avant la mise en ligne.</p>
-      )
-    }
+    {isDraft && <p class="draft">Version de travail : des informations restent à compléter.</p>}
 
     <header>
-      <a class="name" href="/">{site.name}</a>
+      <a class="name" href="/">
+        <strong>{site.name}</strong>
+        <span>{site.city}, Yvelines</span>
+      </a>
       <nav aria-label="Navigation principale">
-        <a href="/#trajets">Trajets</a>
-        <a href="/#medical">Trajets médicaux</a>
-        <a href="/#reserver">Réserver</a>
-        <a href="/#prix">Prix</a>
-        <a href="/#zone">Zone</a>
+        {links.map(({ href, label }) => <a href={href}>{label}</a>)}
       </nav>
-      <div class="header-call"><CallButton /></div>
+      <a class="header-phone" href={phoneLink}>
+        <strong class="phone">{formatPhone(site.phone)}</strong>
+        <span>{site.hours.label}</span>
+      </a>
     </header>
 
     <main id="contenu">
@@ -68,7 +75,14 @@ const isDraft = missingFields.length > 0;
     </main>
 
     <footer>
-      <p>{site.name}</p>
+      <div>
+        <strong>{site.name}</strong>
+        <p>{site.legal.address}</p>
+      </div>
+      <div>
+        <a class="phone" href={phoneLink}>{formatPhone(site.phone)}</a>
+        <p>{site.hours.label}</p>
+      </div>
       <a href="/mentions-legales/">Mentions légales</a>
     </footer>
 
@@ -79,12 +93,10 @@ const isDraft = missingFields.length > 0;
 <style>
   .draft {
     max-width: none;
-    padding: 0.5rem var(--gutter);
-    background: var(--ink);
-    color: #fff;
-    font-size: 0.875rem;
-    line-height: 1.4;
-    text-align: center;
+    padding: 0.3rem var(--gutter);
+    background: #fff4cf;
+    color: #4d3b00;
+    font-size: 0.95rem;
   }
 
   header {
@@ -93,51 +105,87 @@ const isDraft = missingFields.length > 0;
     z-index: 10;
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 2.5rem;
+    min-height: 4.75rem;
     padding: 0.6rem var(--gutter);
-    background: var(--paper);
-    border-bottom: 1px solid var(--line);
+    background: #fff;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .name,
+  .header-phone {
+    display: grid;
+    line-height: 1.25;
+    text-decoration: none;
   }
 
   .name {
     margin-right: auto;
-    font-size: 1.2rem;
-    font-weight: 780;
-    font-stretch: 108%;
-    line-height: 1.2;
-    text-decoration: none;
+  }
+
+  .name strong,
+  .header-phone strong {
+    color: var(--navy);
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+
+  .name span,
+  .header-phone span {
+    color: var(--ink-soft);
+    font-size: 1rem;
+  }
+
+  .header-phone {
+    text-align: right;
   }
 
   nav {
     display: flex;
-    gap: 1.5rem;
+    gap: 1.75rem;
   }
 
   nav a {
-    padding-block: 0.6rem;
-    font-weight: 550;
+    padding-block: 0.5rem;
+    font-size: 1.0625rem;
     text-decoration: none;
   }
 
-  nav a:hover {
+  nav a:hover,
+  .header-phone:hover strong {
     text-decoration: underline;
+    text-decoration-thickness: 2px;
   }
 
   footer {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0.5rem 2rem;
-    padding: 1.75rem var(--gutter);
-    background: var(--motorway-deep);
+    gap: 1.25rem 3rem;
+    padding: 2.25rem var(--gutter);
+    background: var(--navy);
     color: #fff;
+  }
+
+  footer strong,
+  footer .phone {
+    font-size: 1.2rem;
+    font-weight: 650;
+  }
+
+  footer .phone {
+    text-decoration: none;
+  }
+
+  footer p {
+    color: #c5cede;
   }
 
   .call-bar {
     display: none;
   }
 
-  @media (max-width: 59.99rem) {
+  @media (max-width: 67.99rem) {
     nav {
       display: none;
     }
@@ -146,10 +194,10 @@ const isDraft = missingFields.length > 0;
   @media (max-width: 47.99rem) {
     header {
       position: static;
-      min-height: 3.5rem;
+      min-height: 4rem;
     }
 
-    .header-call {
+    .header-phone {
       display: none;
     }
 
@@ -159,18 +207,14 @@ const isDraft = missingFields.length > 0;
       inset: auto 0 0;
       z-index: 10;
       display: grid;
-      padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
-      background: var(--paper);
-      border-top: 1px solid var(--line);
-    }
-
-    .call-bar :global(.call) {
-      min-height: 3.4rem;
-      font-size: 1.15rem;
+      padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
+      background: #fff;
+      border-top: 1px solid var(--rule);
     }
 
     footer {
-      padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+      flex-direction: column;
+      padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px));
     }
   }
 </style>

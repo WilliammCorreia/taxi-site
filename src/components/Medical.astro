@@ -1,90 +1,42 @@
 ---
-/** Taxi conventionné : ce que le patient doit savoir avant d'appeler. */
-const steps = [
+const facts = [
   {
-    title: 'Avant le trajet',
-    text: 'Demandez à votre médecin une prescription médicale de transport, aussi appelée « bon de transport ». Sans elle, l’Assurance Maladie ne prend rien en charge.',
+    label: 'Prescription',
+    text: 'Votre médecin établit une prescription médicale de transport avant le trajet. Elle est indispensable pour une prise en charge par l’Assurance Maladie.',
   },
   {
-    title: 'En réservant',
-    text: 'Dites-moi que vous avez un bon de transport, l’heure du rendez-vous et si vous avez besoin d’un retour.',
+    label: 'Réservation',
+    text: 'Précisez au téléphone que vous avez une prescription, l’heure du rendez-vous et si un retour est nécessaire.',
   },
   {
-    title: 'Le jour même',
-    text: 'Gardez avec vous la prescription et votre carte Vitale à jour.',
+    label: 'Le jour du trajet',
+    text: 'Munissez-vous de la prescription et de votre carte Vitale à jour.',
   },
 ];
 ---
 
-<section class="band" id="medical">
-  <div class="intro">
-    <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
-      <rect width="120" height="120" rx="16" fill="var(--motorway)"></rect>
-      <rect x="7" y="7" width="106" height="106" rx="11" fill="none" stroke="#fff" stroke-width="4"></rect>
-      <path fill="#fff" d="M34 28h16v25h20V28h16v64H70V67H50v25H34z"></path>
-    </svg>
-    <div>
-      <h2>Vos trajets médicaux en taxi conventionné</h2>
-      <p>
-        Consultation, hospitalisation, dialyse, rééducation : quand votre médecin prescrit le
-        transport, l’Assurance Maladie peut prendre la course en charge.
-      </p>
-    </div>
+<section class="band tinted split" id="medical">
+  <h2>Transport médical conventionné</h2>
+  <div>
+    <p>
+      Taxi Correia Carlos est conventionné par l’Assurance Maladie. Il assure les trajets pour une
+      consultation, une hospitalisation, une dialyse ou une rééducation, à l’aller comme au retour.
+    </p>
+    <dl class="facts">
+      {
+        facts.map(({ label, text }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))
+      }
+    </dl>
   </div>
-  <ul>
-    {
-      steps.map(({ title, text }) => (
-        <li>
-          <h3>{title}</h3>
-          <p>{text}</p>
-        </li>
-      ))
-    }
-  </ul>
 </section>
 
 <style>
-  .intro {
-    display: grid;
-    gap: 1.75rem;
-    justify-items: start;
-  }
-
-  svg {
-    width: clamp(5rem, 12vw, 8.5rem);
-    height: auto;
-  }
-
-  p {
-    margin-top: 1.1rem;
-    color: var(--ink-soft);
-  }
-
-  ul {
-    display: grid;
-    gap: 2rem;
-    margin-top: 3rem;
-  }
-
-  li p {
-    margin-top: 0.5rem;
-    max-width: 44ch;
-  }
-
-  @media (min-width: 48rem) {
-    .intro {
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    h2 {
-      max-width: 20ch;
-    }
-
-    ul {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 2.5rem;
-    }
+  dl {
+    margin-top: 1.75rem;
   }
 </style>

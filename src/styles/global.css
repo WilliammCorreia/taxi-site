@@ -1,24 +1,15 @@
 :root {
   color-scheme: light;
 
-  /* Couleurs de la signalisation routière française */
-  --motorway: #0b4ea2;
-  --motorway-deep: #083a7a;
-  --trunk: #00623b;
-  --town-red: #d0202e;
+  --navy: #14284b;
+  --navy-dark: #0d1c36;
+  --ink: #1d1f23;
+  --ink-soft: #555a63;
+  --rule: #d5d8dd;
+  --tint: #f3f4f6;
 
-  /* Vert du lumineux « libre » : réservé à l'action d'appeler */
-  --free: #2bdc84;
-  --free-hover: #54e79d;
-
-  --ink: #0e1a26;
-  --ink-soft: #46535f;
-  --paper: #ffffff;
-  --road: #eceeee;
-  --line: #ccd2d4;
-
-  --content: 75rem;
-  /* Marge latérale commune à toutes les bandes : le contenu s'aligne partout */
+  --content: 71rem;
+  /* Marge latérale commune : tout le contenu s'aligne sur la même grille */
   --gutter: max(5vw, 1.25rem, (100vw - var(--content)) / 2);
 }
 
@@ -29,43 +20,35 @@
 }
 
 html {
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: #fff;
   color: var(--ink);
-  font: 400 1.0625rem/1.6 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  font: 400 1.125rem/1.55 'Source Sans 3 Variable', 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
 }
 
 h1,
 h2,
 h3 {
   margin: 0;
-  font-weight: 760;
-  font-stretch: 108%;
-  line-height: 1.06;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
+  color: var(--navy);
+  font-weight: 650;
+  line-height: 1.2;
 }
 
 h2 {
-  font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3.1rem);
+  font-size: clamp(1.6rem, 1.4rem + 0.8vw, 2rem);
 }
 
 h3 {
-  font-size: 1.35rem;
-  letter-spacing: -0.005em;
+  font-size: 1.2rem;
 }
 
-p {
-  margin: 0;
-  max-width: 62ch;
-  text-wrap: pretty;
-}
-
+p,
 ul,
 dl,
 dd {
@@ -74,23 +57,72 @@ dd {
   list-style: none;
 }
 
-svg {
+p {
+  max-width: 64ch;
+  text-wrap: pretty;
+}
+
+p + p {
+  margin-top: 0.9rem;
+}
+
+svg,
+img {
   display: block;
+  max-width: 100%;
 }
 
 a {
   color: inherit;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.18em;
 }
 
 :focus-visible {
-  outline: 3px solid var(--free);
-  outline-offset: 3px;
-  box-shadow: 0 0 0 3px var(--ink);
+  outline: 3px solid #4d86e8;
+  outline-offset: 2px;
 }
 
 .band {
-  padding: clamp(3.5rem, 8vw, 7rem) var(--gutter);
+  padding: clamp(2.75rem, 5.5vw, 4.75rem) var(--gutter);
+}
+
+.tinted {
+  background: var(--tint);
+}
+
+/* Titre à gauche, contenu à droite : la mise en page de toutes les sections de texte */
+.split {
+  display: grid;
+  gap: 1.5rem 4rem;
+}
+
+@media (min-width: 60rem) {
+  .split {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+}
+
+/* Liste « intitulé : valeur » séparée par des filets */
+.facts > div {
+  display: grid;
+  gap: 0.1rem 2rem;
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--rule);
+}
+
+.facts > div:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.facts dt {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+@media (min-width: 40rem) {
+  .facts > div {
+    grid-template-columns: 11rem minmax(0, 1fr);
+  }
 }
 
 .skip {
@@ -99,7 +131,7 @@ a {
   top: -4rem;
   z-index: 20;
   padding: 0.75rem 1rem;
-  background: var(--ink);
+  background: var(--navy);
   color: #fff;
 }
 
@@ -107,7 +139,6 @@ a {
   top: 1rem;
 }
 
-/* Le numéro ne doit jamais être coupé en deux */
 .phone {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;

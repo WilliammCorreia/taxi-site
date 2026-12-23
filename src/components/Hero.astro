@@ -2,106 +2,69 @@
 import { site } from '../config/site.ts';
 import { atCity } from '../lib/format.ts';
 import CallButton from './CallButton.astro';
-import CarScene from './CarScene.astro';
-import Skyline from './Skyline.astro';
-
-// « à Meaux » → « Taxi à » sur la première ligne, « Meaux » sur la seconde.
-const [preposition, ...rest] = atCity(site.city).split(' ');
-const cityLine = rest.join(' ');
-const isLong = cityLine.length > 12;
+import RouteMap from './RouteMap.astro';
 ---
 
 <section class="hero">
-  <div class="town"><Skyline /></div>
-
-  <div class="inner">
-    <div class="copy">
-      <h1>
-        Taxi {preposition}
-        <span class:list={['city', { long: isLong }]} style={`--chars: ${cityLine.length}`}>{cityLine}</span>
-      </h1>
-      <p>
-        Taxi depuis {site.driver.experience}, conventionné par l’Assurance Maladie. Appelez, vous
-        tombez directement sur votre chauffeur.
-      </p>
-      <div class="action">
-        <CallButton size="large" />
-      </div>
-      <p class="hours">{site.hours.label}</p>
+  <div class="copy">
+    <h1>Taxi longue distance {atCity(site.city)} et {site.hub}</h1>
+    <p>
+      Aéroports, gares, hôpitaux et province, au départ ou à destination de {site.city} et des communes
+      voisines.
+    </p>
+    <div class="action">
+      <CallButton />
     </div>
-    <div class="picture">
-      <CarScene city={site.city} />
-    </div>
+    <ul>
+      <li>Réservation par téléphone {site.hours.label}</li>
+      <li>Taxi depuis {site.driver.experience}</li>
+      <li>Conventionné par l’Assurance Maladie</li>
+      <li>Carte bancaire acceptée</li>
+    </ul>
   </div>
+  <div class="map"><RouteMap /></div>
 </section>
 
 <style>
   .hero {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(#0a4590, #4a8fd4 92%);
-    color: #fff;
-  }
-
-  .town {
-    position: absolute;
-    inset: auto 0 0;
-    height: clamp(9rem, 24vw, 18rem);
-  }
-
-  .town :global(svg) {
-    width: 100%;
-    height: 100%;
-  }
-
-  .inner {
-    position: relative;
     display: grid;
-    gap: 1.5rem;
-    padding: clamp(2.25rem, 6vw, 4rem) var(--gutter) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .copy {
+    padding: clamp(2rem, 5vw, 4.5rem) var(--gutter);
   }
 
   h1 {
-    font-size: clamp(2.7rem, 1.7rem + 4.6vw, 5.25rem);
-  }
-
-  /* La commune tient toujours sur une ligne : sa taille dépend de sa longueur */
-  .copy {
-    container-type: inline-size;
-  }
-
-  .city {
-    --char-width: 0.64;
-    display: block;
-    font-size: min(1em, 100cqi / (var(--chars) * var(--char-width)));
-    white-space: nowrap;
-  }
-
-  .long {
-    --char-width: 0.5;
-    font-stretch: 78%;
+    font-size: clamp(1.95rem, 1.5rem + 1.7vw, 2.85rem);
+    line-height: 1.14;
+    letter-spacing: -0.01em;
   }
 
   p {
     margin-top: 1.1rem;
-    max-width: 38ch;
-    font-size: clamp(1.1rem, 1rem + 0.45vw, 1.3rem);
-    line-height: 1.5;
+    max-width: 44ch;
+    font-size: 1.2rem;
   }
 
   .action {
-    margin-top: 1.9rem;
+    margin-top: 1.75rem;
   }
 
-  .hours {
-    margin-top: 1rem;
-    font-size: 1.0625rem;
-    font-weight: 600;
+  ul {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
   }
 
-  .picture {
-    width: min(100%, 38rem);
-    margin-inline: auto;
+  li {
+    padding-block: 0.15rem;
+  }
+
+  .map {
+    height: 19.5rem;
+    background: #d5e0ea;
+    overflow: hidden;
   }
 
   /* Sur mobile, la barre fixe porte déjà le bouton d'appel */
@@ -109,23 +72,32 @@ const isLong = cityLine.length > 12;
     .action {
       display: none;
     }
+
+    ul {
+      margin-top: 1.5rem;
+    }
   }
 
-  @media (min-width: 60rem) {
-    .inner {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-      gap: 3rem;
-      align-items: end;
-      padding-top: 3.5rem;
+  @media (min-width: 48rem) and (max-width: 75.99rem) {
+    .map {
+      height: 30rem;
+    }
+  }
+
+  @media (min-width: 76rem) {
+    .hero {
+      grid-template-columns: calc(var(--gutter) + 31rem) minmax(0, 1fr);
+      min-height: 38rem;
     }
 
     .copy {
       align-self: center;
-      padding-bottom: 4.5rem;
+      padding-right: 3rem;
     }
 
-    .picture {
-      width: 100%;
+    .map {
+      height: auto;
+      contain: size;
     }
   }
 </style>

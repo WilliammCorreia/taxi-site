@@ -1,22 +1,10 @@
 ---
 import { site } from '../config/site.ts';
 import { formatPhone, toInternationalPhone } from '../lib/format.ts';
-
-interface Props {
-  size?: 'normal' | 'large';
-}
-
-const { size = 'normal' } = Astro.props;
 ---
 
-<a class:list={['call', size]} href={`tel:${toInternationalPhone(site.phone)}`}>
-  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-    <path
-      fill="currentColor"
-      d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"
-    ></path>
-  </svg>
-  <span>Appeler le <span class="phone">{formatPhone(site.phone)}</span></span>
+<a class="call" href={`tel:${toInternationalPhone(site.phone)}`}>
+  Appeler le&nbsp;<span class="phone">{formatPhone(site.phone)}</span>
 </a>
 
 <style>
@@ -24,32 +12,17 @@ const { size = 'normal' } = Astro.props;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.65rem;
-    min-height: 3rem;
-    padding: 0.7rem 1.25rem;
-    border-radius: 0.6rem;
-    background: var(--free);
-    color: var(--ink);
-    font-weight: 700;
-    line-height: 1.2;
+    min-height: 3.25rem;
+    padding: 0.6rem 1.6rem;
+    border-radius: 3px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 600;
     text-decoration: none;
   }
 
   .call:hover {
-    background: var(--free-hover);
-  }
-
-  .call:active {
-    transform: translateY(1px);
-  }
-
-  .large {
-    min-height: 4rem;
-    padding: 1rem 1.75rem;
-    font-size: clamp(1.15rem, 1rem + 0.7vw, 1.45rem);
-  }
-
-  svg {
-    flex: none;
+    background: var(--navy-dark);
   }
 </style>

@@ -1,12 +1,10 @@
 ---
 import Booking from '../components/Booking.astro';
-import FinalCall from '../components/FinalCall.astro';
+import Destinations from '../components/Destinations.astro';
 import Driver from '../components/Driver.astro';
 import Hero from '../components/Hero.astro';
 import Medical from '../components/Medical.astro';
-import Pricing from '../components/Pricing.astro';
 import ServiceArea from '../components/ServiceArea.astro';
-import Services from '../components/Services.astro';
 import { site } from '../config/site.ts';
 import Layout from '../layouts/Layout.astro';
 import { atCity, formatPhone } from '../lib/format.ts';
@@ -15,15 +13,13 @@ const place = atCity(site.city);
 ---
 
 <Layout
-  title={`Taxi conventionné ${place} et ${site.hub}`}
-  description={`Taxi ${place}, près de ${site.hub}. Gares, aéroports, trajets médicaux conventionnés et longue distance, 24 h/24. Réservation au ${formatPhone(site.phone)}.`}
+  title={`Taxi ${place} et ${site.hub} : aéroports, gares, longue distance`}
+  description={`Taxi conventionné ${place}, près de ${site.hub}. Trajets vers Orly, Roissy, les gares parisiennes, les hôpitaux et la province. Réservation 24 h/24 au ${formatPhone(site.phone)}.`}
 >
   <Hero />
-  <Services />
+  <Destinations />
   <Medical />
   <Driver />
   <Booking />
-  <Pricing />
   <ServiceArea />
-  <FinalCall />
 </Layout>
