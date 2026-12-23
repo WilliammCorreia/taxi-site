@@ -1,0 +1,60 @@
+name: Mise en ligne
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un seul envoi à la fois, et jamais interrompu au milieu
+concurrency:
+  group: mise-en-ligne
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # Le bouton « Run workflow » permet de choisir une autre branche : on l'ignore
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+      - name: Installer lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      # Le CSS part avant les pages qui l'utilisent. Rien n'est supprimé sur le serveur.
+      - name: Envoyer dist/ chez OVH
+        env:
+          OVH_HOST: ${{ secrets.OVH_HOST }}
+          OVH_LOGIN: ${{ secrets.OVH_LOGIN }}
+          OVH_KNOWN_HOSTS: ${{ secrets.OVH_KNOWN_HOSTS }}
+          LFTP_PASSWORD: ${{ secrets.OVH_PASSWORD }}
+        run: |
+          for name in OVH_HOST OVH_LOGIN OVH_KNOWN_HOSTS LFTP_PASSWORD; do
+            if [ -z "${!name}" ]; then echo "::error::Secret manquant : ${name/LFTP/OVH}"; exit 1; fi
+          done
+          mkdir -p ~/.ssh
+          echo "$OVH_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+          echo 'StrictHostKeyChecking yes' > ~/.ssh/config
+          lftp --env-password -u "$OVH_LOGIN" "sftp://$OVH_HOST" -e '
+            set cmd:fail-exit yes
+            set net:max-retries 2
+            set net:timeout 20
+            cd www
+            mirror --reverse --verbose dist/_astro _astro
+            mirror --reverse --verbose dist .
+            bye'
+
+      - name: Vérifier la page en ligne
+        run: curl -fsS --retry 5 --retry-all-errors https://taxi-correia.fr/ | cmp - dist/index.html

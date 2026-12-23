@@ -22,10 +22,27 @@ npm run dev
 
 1. Remplacer chaque `todo(...)` de `src/config/site.ts` par la vraie valeur.
 2. Relancer `npm run check:config` jusqu'à ce qu'il n'y ait plus rien.
-3. Lancer `npm run build` et publier le contenu de `dist/`.
+3. Fusionner dans `main` : le site part en ligne tout seul (voir plus bas).
 
 Tant qu'il reste un `todo`, le site affiche un bandeau « Version de travail » et porte une
 balise `noindex` : Google ne référencera pas un faux numéro.
+
+## Mise en ligne
+
+Chaque push sur `main` lance `.github/workflows/deploy.yml` : tests, build, puis envoi de `dist/`
+dans le dossier `www` de l'hébergement OVH, en SFTP. Si une étape échoue, la suivante ne part pas.
+Rien n'est supprimé sur le serveur : un fichier retiré du site s'efface à la main.
+
+Secrets à créer dans GitHub (Settings > Secrets and variables > Actions) :
+
+| Secret | Valeur |
+| --- | --- |
+| `OVH_HOST` | Le serveur FTP, du type `ftp.clusterXXX.hosting.ovh.net` |
+| `OVH_LOGIN` | Le login FTP |
+| `OVH_PASSWORD` | Le mot de passe FTP |
+| `OVH_KNOWN_HOSTS` | Le résultat de `ssh-keygen -F <serveur FTP>`, après une première connexion |
+
+Le dernier prouve que l'on parle bien au serveur d'OVH avant d'envoyer le mot de passe.
 
 ## Où modifier quoi
 
