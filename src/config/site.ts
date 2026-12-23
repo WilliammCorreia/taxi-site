@@ -65,7 +65,7 @@ function todo<T>(label: string, example: T): T {
 }
 
 export const site: SiteConfig = {
-  url: todo('nom de domaine', 'https://taxi-correia.fr'),
+  url: 'https://taxi-correia.fr',
   name: 'Taxi Correia Carlos',
   city: 'Bazoches-sur-Guyonne',
   postalCode: '78490',
