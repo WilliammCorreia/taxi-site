@@ -94,7 +94,13 @@ import RouteMap from './RouteMap.astro';
 
   @media (min-width: 48rem) and (max-width: 75.99rem) {
     .map {
-      height: 30rem;
+      height: auto;
+    }
+
+    /* Proportions de la carte : rien n'est rogné en haut ni en bas */
+    .map :global(svg) {
+      height: auto;
+      aspect-ratio: 1.9;
     }
   }
 
