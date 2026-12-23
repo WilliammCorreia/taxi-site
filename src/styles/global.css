@@ -1,0 +1,114 @@
+:root {
+  color-scheme: light;
+
+  /* Couleurs de la signalisation routière française */
+  --motorway: #0b4ea2;
+  --motorway-deep: #083a7a;
+  --trunk: #00623b;
+  --town-red: #d0202e;
+
+  /* Vert du lumineux « libre » : réservé à l'action d'appeler */
+  --free: #2bdc84;
+  --free-hover: #54e79d;
+
+  --ink: #0e1a26;
+  --ink-soft: #46535f;
+  --paper: #ffffff;
+  --road: #eceeee;
+  --line: #ccd2d4;
+
+  --content: 75rem;
+  /* Marge latérale commune à toutes les bandes : le contenu s'aligne partout */
+  --gutter: max(5vw, 1.25rem, (100vw - var(--content)) / 2);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 760;
+  font-stretch: 108%;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3.1rem);
+}
+
+h3 {
+  font-size: 1.35rem;
+  letter-spacing: -0.005em;
+}
+
+p {
+  margin: 0;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--free);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+.band {
+  padding: clamp(3.5rem, 8vw, 7rem) var(--gutter);
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 20;
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: #fff;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* Le numéro ne doit jamais être coupé en deux */
+.phone {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}

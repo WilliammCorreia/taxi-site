@@ -1,0 +1,56 @@
+---
+const facts = [
+  {
+    title: 'Le compteur fait foi',
+    text: 'Les tarifs des taxis sont fixés par arrêté préfectoral. Le taximètre les applique, et vous le voyez pendant tout le trajet.',
+  },
+  {
+    title: 'Une estimation avant de partir',
+    text: 'Pour un aéroport ou un long trajet, demandez-moi un ordre de prix au téléphone.',
+  },
+  {
+    title: 'Carte ou espèces',
+    text: 'Vous payez à l’arrivée, par carte bancaire si vous préférez. Je vous remets un reçu sur demande.',
+  },
+];
+---
+
+<section class="band" id="prix">
+  <h2>Combien ça coûte</h2>
+  <ul>
+    {
+      facts.map(({ title, text }) => (
+        <li>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .band {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  ul {
+    display: grid;
+    gap: 2.25rem;
+    margin-top: 2.5rem;
+  }
+
+  p {
+    margin-top: 0.6rem;
+    max-width: 44ch;
+    color: #c3ced8;
+  }
+
+  @media (min-width: 48rem) {
+    ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,175 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import CallButton from '../components/CallButton.astro';
+import { missingFields, site } from '../config/site.ts';
+import { localBusiness, toJsonLd } from '../lib/structured-data.ts';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const isDraft = missingFields.length > 0;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {isDraft && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#0a4590" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script is:inline type="application/ld+json" set:html={toJsonLd(localBusiness(site, description))} />
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+
+    {
+      isDraft && (
+        <p class="draft">Aperçu : la commune, le numéro et les horaires affichés sont des exemples.</p>
+      )
+    }
+
+    <header>
+      <a class="name" href="/">{site.name}</a>
+      <nav aria-label="Navigation principale">
+        <a href="/#trajets">Trajets</a>
+        <a href="/#reserver">Réserver</a>
+        <a href="/#prix">Prix</a>
+        <a href="/#zone">Zone</a>
+      </nav>
+      <div class="header-call"><CallButton /></div>
+    </header>
+
+    <main id="contenu">
+      <slot />
+    </main>
+
+    <footer>
+      <p>{site.name}</p>
+      <a href="/mentions-legales/">Mentions légales</a>
+    </footer>
+
+    <div class="call-bar"><CallButton /></div>
+  </body>
+</html>
+
+<style>
+  .draft {
+    max-width: none;
+    padding: 0.5rem var(--gutter);
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 0.6rem var(--gutter);
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .name {
+    margin-right: auto;
+    font-size: 1.2rem;
+    font-weight: 780;
+    font-stretch: 108%;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  nav a {
+    padding-block: 0.6rem;
+    font-weight: 550;
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding: 1.75rem var(--gutter);
+    background: var(--motorway-deep);
+    color: #fff;
+  }
+
+  .call-bar {
+    display: none;
+  }
+
+  @media (max-width: 59.99rem) {
+    nav {
+      display: none;
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    header {
+      position: static;
+      min-height: 3.5rem;
+    }
+
+    .header-call {
+      display: none;
+    }
+
+    /* Toujours sous le pouce : c'est le seul moyen de contact du site */
+    .call-bar {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 10;
+      display: grid;
+      padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+    }
+
+    .call-bar :global(.call) {
+      min-height: 3.4rem;
+      font-size: 1.15rem;
+    }
+
+    footer {
+      padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+    }
+  }
+</style>

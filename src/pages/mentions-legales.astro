@@ -1,0 +1,55 @@
+---
+import { site } from '../config/site.ts';
+import Layout from '../layouts/Layout.astro';
+import { formatPhone } from '../lib/format.ts';
+
+const { legal } = site;
+---
+
+<Layout
+  title={`Mentions légales – ${site.name}`}
+  description={`Éditeur, hébergeur et médiateur de la consommation du site ${site.name}.`}
+>
+  <article class="band">
+    <h1>Mentions légales</h1>
+
+    <h2>Éditeur du site</h2>
+    <p>
+      {legal.owner}, {legal.status}<br />
+      {legal.address}<br />
+      SIRET : {legal.siret}<br />
+      Téléphone : <span class="phone">{formatPhone(site.phone)}</span>
+    </p>
+    <p>Responsable de la publication : {legal.owner}</p>
+
+    <h2>Hébergeur</h2>
+    <p>{legal.host}</p>
+
+    <h2>Données personnelles</h2>
+    <p>
+      Ce site n’a pas de formulaire, ne dépose aucun cookie et n’utilise aucun outil de mesure
+      d’audience. Les informations données par téléphone servent uniquement à organiser votre course.
+    </p>
+
+    <h2>Médiation de la consommation</h2>
+    <p>
+      En cas de litige, adressez d’abord une réclamation écrite à l’éditeur. Sans solution, vous
+      pouvez saisir gratuitement le médiateur de la consommation : {legal.mediator}
+    </p>
+  </article>
+</Layout>
+
+<style>
+  h1 {
+    font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.4rem);
+  }
+
+  h2 {
+    margin-top: 2.5rem;
+    font-size: 1.4rem;
+  }
+
+  p {
+    margin-top: 0.7rem;
+  }
+</style>

@@ -1,0 +1,131 @@
+---
+import { site } from '../config/site.ts';
+import { atCity } from '../lib/format.ts';
+import CallButton from './CallButton.astro';
+import CarScene from './CarScene.astro';
+import Skyline from './Skyline.astro';
+
+// « à Meaux » → « Taxi à » sur la première ligne, « Meaux » sur la seconde.
+const [preposition, ...rest] = atCity(site.city).split(' ');
+const cityLine = rest.join(' ');
+const isLong = cityLine.length > 12;
+---
+
+<section class="hero">
+  <div class="town"><Skyline /></div>
+
+  <div class="inner">
+    <div class="copy">
+      <h1>
+        Taxi {preposition}
+        <span class:list={['city', { long: isLong }]} style={`--chars: ${cityLine.length}`}>{cityLine}</span>
+      </h1>
+      <p>
+        Une gare, un aéroport, un trajet à côté ou à l’autre bout du pays : appelez, vous tombez
+        directement sur votre chauffeur.
+      </p>
+      <div class="action">
+        <CallButton size="large" />
+      </div>
+      <p class="hours">{site.hours.label}</p>
+    </div>
+    <div class="picture">
+      <CarScene city={site.city} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(#0a4590, #4a8fd4 92%);
+    color: #fff;
+  }
+
+  .town {
+    position: absolute;
+    inset: auto 0 0;
+    height: clamp(9rem, 24vw, 18rem);
+  }
+
+  .town :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .inner {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+    padding: clamp(2.25rem, 6vw, 4rem) var(--gutter) 0;
+  }
+
+  h1 {
+    font-size: clamp(2.7rem, 1.7rem + 4.6vw, 5.25rem);
+  }
+
+  /* La commune tient toujours sur une ligne : sa taille dépend de sa longueur */
+  .copy {
+    container-type: inline-size;
+  }
+
+  .city {
+    --char-width: 0.64;
+    display: block;
+    font-size: min(1em, 100cqi / (var(--chars) * var(--char-width)));
+    white-space: nowrap;
+  }
+
+  .long {
+    --char-width: 0.5;
+    font-stretch: 78%;
+  }
+
+  p {
+    margin-top: 1.1rem;
+    max-width: 38ch;
+    font-size: clamp(1.1rem, 1rem + 0.45vw, 1.3rem);
+    line-height: 1.5;
+  }
+
+  .action {
+    margin-top: 1.9rem;
+  }
+
+  .hours {
+    margin-top: 1rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .picture {
+    width: min(100%, 38rem);
+    margin-inline: auto;
+  }
+
+  /* Sur mobile, la barre fixe porte déjà le bouton d'appel */
+  @media (max-width: 47.99rem) {
+    .action {
+      display: none;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      gap: 3rem;
+      align-items: end;
+      padding-top: 3.5rem;
+    }
+
+    .copy {
+      align-self: center;
+      padding-bottom: 4.5rem;
+    }
+
+    .picture {
+      width: 100%;
+    }
+  }
+</style>

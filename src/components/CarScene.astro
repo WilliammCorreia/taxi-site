@@ -1,0 +1,147 @@
+---
+/** Le toit d'un taxi à l'aube, lumineux allumé. Purement décoratif : le texte utile est dans le titre. */
+interface Props {
+  /** Commune inscrite sous « TAXI », comme sur un vrai lumineux. */
+  city?: string;
+}
+
+const { city } = Astro.props;
+
+// Un nom long est écrit plus petit pour tenir dans la largeur du lumineux.
+const citySize = city ? Math.min(34, 520 / city.length) : 0;
+---
+
+<svg class="scene" viewBox="0 0 900 640" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+  <defs>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#c9ffe2" stop-opacity=".75"></stop>
+      <stop offset=".45" stop-color="#6fe8ad" stop-opacity=".28"></stop>
+      <stop offset="1" stop-color="#6fe8ad" stop-opacity="0"></stop>
+    </radialGradient>
+    <linearGradient id="housing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"></stop>
+      <stop offset="1" stop-color="#dbe7e6"></stop>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#24384c"></stop>
+      <stop offset="1" stop-color="#0e1a26"></stop>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14283c"></stop>
+      <stop offset="1" stop-color="#4b7fae"></stop>
+    </linearGradient>
+    <clipPath id="windscreen">
+      <path d="M226 356 Q450 326 674 356 Q726 452 758 566 Q450 534 142 566 Q174 452 226 356Z"></path>
+    </clipPath>
+  </defs>
+
+  <ellipse class="light" cx="450" cy="200" rx="440" ry="250" fill="url(#halo)"></ellipse>
+
+  <!-- Carrosserie -->
+  <path
+    d="M36 640 Q60 560 100 520 Q150 392 196 336 Q214 312 252 306 Q450 278 648 306 Q686 312 704 336 Q750 392 800 520 Q840 560 864 640Z"
+    fill="url(#body)"></path>
+  <path
+    d="M200 334 Q216 313 252 307 Q450 279 648 307 Q684 313 700 334"
+    fill="none"
+    stroke="#8fb4d6"
+    stroke-width="4"
+    stroke-linecap="round"></path>
+  <path class="light" d="M282 306 Q450 284 618 306 Q450 322 282 306Z" fill="#7df0b6" opacity=".55"></path>
+
+  <!-- Rétroviseurs -->
+  <path d="M112 512 Q84 470 34 478 Q6 484 8 512 Q12 542 52 544 L104 540Z" fill="#16273a"></path>
+  <path d="M788 512 Q816 470 866 478 Q894 484 892 512 Q888 542 848 544 L796 540Z" fill="#16273a"></path>
+  <path d="M34 480 Q64 474 88 492" fill="none" stroke="#6d93b6" stroke-width="3" stroke-linecap="round"></path>
+  <path d="M866 480 Q836 474 812 492" fill="none" stroke="#6d93b6" stroke-width="3" stroke-linecap="round"></path>
+
+  <!-- Pare-brise et habitacle -->
+  <g clip-path="url(#windscreen)">
+    <rect x="130" y="320" width="640" height="260" fill="url(#glass)"></rect>
+    <g fill="#0d1c2b">
+      <path d="M236 580 L250 462 Q256 440 284 440 L352 440 Q380 440 386 462 L400 580Z"></path>
+      <rect x="284" y="398" width="68" height="50" rx="16"></rect>
+      <path d="M500 580 L514 462 Q520 440 548 440 L616 440 Q644 440 650 462 L664 580Z"></path>
+      <rect x="548" y="398" width="68" height="50" rx="16"></rect>
+      <rect x="408" y="350" width="84" height="26" rx="9"></rect>
+    </g>
+    <path d="M526 596 A64 64 0 0 1 654 596" fill="none" stroke="#07111b" stroke-width="13"></path>
+    <path d="M250 320 L350 320 L236 590 L110 590Z" fill="#ffffff" opacity=".1"></path>
+    <path d="M376 320 L402 320 L292 590 L262 590Z" fill="#ffffff" opacity=".1"></path>
+  </g>
+  <path
+    d="M142 566 Q450 534 758 566 L786 604 Q450 566 114 604Z"
+    fill="#0a141e"></path>
+  <path d="M200 572 L430 548 M470 548 L700 566" stroke="#2a4057" stroke-width="6" stroke-linecap="round"></path>
+
+  <!-- Lumineux -->
+  <path d="M262 270 L638 270 L664 300 Q450 280 236 300Z" fill="#0a141e"></path>
+  <path
+    d="M254 124 Q256 104 278 104 L622 104 Q644 104 646 124 L660 254 Q661 274 640 274 L260 274 Q239 274 240 254Z"
+    fill="url(#housing)"></path>
+  <path
+    d="M254 124 Q256 104 278 104 L304 104 L292 274 L260 274 Q239 274 240 254Z M646 124 Q644 104 622 104 L596 104 L608 274 L640 274 Q661 274 660 254Z"
+    fill="#8a9aa0"></path>
+  <path
+    class="light"
+    d="M254 124 Q256 104 278 104 L304 104 L292 274 L260 274 Q239 274 240 254Z M646 124 Q644 104 622 104 L596 104 L608 274 L640 274 Q661 274 660 254Z"
+    fill="#2bdc84"></path>
+  <path d="M280 110 L620 110" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".9"></path>
+
+  <text class="taxi" x="450" y={city ? 206 : 226} text-anchor="middle" textLength="268" lengthAdjust="spacingAndGlyphs">
+    TAXI
+  </text>
+  {
+    city && (
+      <text class="city" x="450" y="252" text-anchor="middle" font-size={citySize}>
+        {city}
+      </text>
+    )
+  }
+</svg>
+
+<style>
+  .scene {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  text {
+    fill: #0e1a26;
+    font-family: 'Archivo Variable', Arial, sans-serif;
+  }
+
+  .taxi {
+    font-size: 104px;
+    font-weight: 820;
+    font-stretch: 125%;
+  }
+
+  .city {
+    font-weight: 650;
+    font-stretch: 96%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .light {
+      animation: switch-on 0.9s 0.35s both;
+    }
+  }
+
+  /* Démarrage d'un tube : un premier éclat, puis la lumière se stabilise */
+  @keyframes switch-on {
+    0% {
+      opacity: 0;
+    }
+    18% {
+      opacity: 0.8;
+    }
+    32% {
+      opacity: 0.15;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+</style>
