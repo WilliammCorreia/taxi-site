@@ -100,10 +100,10 @@ export const site: SiteConfig = {
   legal: {
     company: 'TAXI CORREIA CARLOS',
     form: 'SARL',
-    capital: todo('capital social', '… €'),
+    capital: '2 000 €',
     address: '11 chemin du Saint-Sacrement, 78490 Bazoches-sur-Guyonne',
     rcs: '834 760 555 RCS Versailles',
-    vat: todo('numéro de TVA (calculé depuis le SIREN, à confirmer)', 'FR85 834 760 555'),
+    vat: 'FR85 834 760 555',
     director: 'Carlos Da Balinha Correia, gérant',
     host: 'OVH SAS, 2 rue Kellermann, 59100 Roubaix, téléphone 1007',
     mediator: todo('médiateur de la consommation', 'Nom et site web du médiateur'),
