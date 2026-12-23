@@ -1,45 +1,35 @@
 /**
- * Récupère auprès de l'IGN les trajets routiers depuis Bazoches et le contour des
+ * Récupère auprès de l'IGN le tracé routier des trajets et le contour des
  * départements, puis les enregistre dans src/data/. Le site n'appelle donc aucun
  * service extérieur, ni au build, ni chez le visiteur.
  *
  * Documentation : https://geoservices.ign.fr/documentation/services/services-geoplateforme
  */
 import { writeFile } from 'node:fs/promises';
-import { destinationGroups, origin, type Destination } from '../src/config/destinations.ts';
-import type { Department, Point, Route } from '../src/lib/map.ts';
+import { places, trips } from '../src/config/trips.ts';
+import type { Department, Point } from '../src/lib/map.ts';
 
 const ROUTES_API = 'https://data.geopf.fr/navigation/itineraire';
 const SHAPES_API = 'https://data.geopf.fr/wfs/ows';
 
-interface IgnResponse {
-  distance: number;
-  duration: number;
+interface IgnRoute {
   geometry: { coordinates: Point[] };
 }
 
-async function fetchRoute({ id, position, map }: Destination): Promise<Route> {
+async function fetchRoute(start: Point, end: Point): Promise<Point[]> {
   const query = new URLSearchParams({
     resource: 'bdtopo-osrm',
-    start: origin.join(','),
-    end: position.join(','),
+    start: start.join(','),
+    end: end.join(','),
     profile: 'car',
     optimization: 'fastest',
-    distanceUnit: 'kilometer',
-    timeUnit: 'minute',
     getSteps: 'false',
   });
   const response = await fetch(`${ROUTES_API}?${query}`);
-  if (!response.ok) throw new Error(`${id} : l'API a répondu ${response.status}`);
+  if (!response.ok) throw new Error(`Itinéraire : l'API a répondu ${response.status}`);
 
-  const { distance, duration, geometry } = (await response.json()) as IgnResponse;
-  return {
-    id,
-    km: Math.round(distance),
-    minutes: Math.round(duration),
-    // Le tracé ne sert qu'aux destinations dessinées sur la carte.
-    line: map ? thinOut(geometry.coordinates) : [],
-  };
+  const { geometry } = (await response.json()) as IgnRoute;
+  return thinOut(geometry.coordinates);
 }
 
 /** Ne garde qu'un point tous les 700 m environ : invisible à l'échelle de la carte. */
@@ -95,11 +85,10 @@ async function save(name: string, data: unknown): Promise<void> {
   await writeFile(new URL(`../src/data/${name}.json`, import.meta.url), `${JSON.stringify(data)}\n`);
 }
 
-const routes: Route[] = [];
-for (const destination of destinationGroups.flatMap((group) => group.destinations)) {
-  const route = await fetchRoute(destination);
-  console.log(`${destination.name} : ${route.km} km, ${route.minutes} min`);
-  routes.push(route);
+const routes: Point[][] = [];
+for (const [from, to] of trips) {
+  routes.push(await fetchRoute(places[from].position, places[to].position));
+  console.log(`${places[from].label} – ${places[to].label}`);
 }
 
 await save('routes', routes);

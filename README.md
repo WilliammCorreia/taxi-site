@@ -15,7 +15,7 @@ npm run dev
 | `npm run build` | Vérifie les types, puis génère le site dans `dist/` |
 | `npm run preview` | Sert `dist/` en local |
 | `npm test` | Teste le format du numéro, la grammaire de la commune et la carte |
-| `npm run map` | Recalcule les distances et la carte avec l'API de l'IGN |
+| `npm run map` | Recalcule les tracés de la carte avec l'API de l'IGN |
 | `npm run check:config` | Liste les informations à remplir avant la mise en ligne |
 
 ## Avant la mise en ligne
@@ -30,7 +30,7 @@ balise `noindex` : Google ne référencera pas un faux numéro.
 ## Où modifier quoi
 
 - `src/config/site.ts` : commune, téléphone, horaires, mentions légales
-- `src/config/destinations.ts` : destinations du tableau et de la carte, puis `npm run map`
+- `src/config/trips.ts` : destinations citées et trajets de la carte, puis `npm run map`
 - `src/components/Booking.astro` : les textes sur la réservation et les tarifs
 - `src/assets/voiture.jpg` : photo de la voiture, affichée dès que le fichier existe
 - `src/lib/structured-data.ts` : la fiche d'entreprise lue par Google (JSON-LD)

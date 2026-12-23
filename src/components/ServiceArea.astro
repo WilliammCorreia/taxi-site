@@ -7,8 +7,8 @@ import { atCity } from '../lib/format.ts';
   <h2>Communes desservies</h2>
   <div>
     <p>
-      Le taxi est basé {atCity(site.city)}. Prise en charge ou dépose dans les communes suivantes, et
-      dans les environs sur demande.
+      Le taxi est basé {atCity(site.city)} et dessert les communes voisines. Il peut aussi vous prendre
+      en charge plus loin, sur réservation.
     </p>
     <ul>
       {[site.city, ...site.nearbyCities].map((city) => <li>{city}</li>)}

@@ -1,26 +1,9 @@
 export type Point = [longitude: number, latitude: number];
 
-export interface Route {
-  id: string;
-  km: number;
-  minutes: number;
-  /** Tracé simplifié du trajet, vide si la destination n'est pas sur la carte. */
-  line: Point[];
-}
-
 export interface Department {
   code: string;
   /** Contours extérieurs. Plusieurs si le département a des îles. */
   rings: Point[][];
-}
-
-/** 95 → « 1 h 35 », arrondi à 5 minutes près : la durée réelle dépend du trafic. */
-export function formatDuration(minutes: number): string {
-  const rounded = Math.round(minutes / 5) * 5;
-  const hours = Math.floor(rounded / 60);
-  const rest = rounded % 60;
-  if (hours === 0) return `${rest} min`;
-  return rest === 0 ? `${hours} h` : `${hours} h ${String(rest).padStart(2, '0')}`;
 }
 
 export interface Bounds {

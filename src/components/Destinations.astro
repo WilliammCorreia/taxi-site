@@ -1,105 +1,29 @@
 ---
-import { destinationGroups } from '../config/destinations.ts';
-import { site } from '../config/site.ts';
-import routes from '../data/routes.json';
-import { formatDuration, type Route } from '../lib/map.ts';
-
-const routeById = new Map((routes as Route[]).map((route) => [route.id, route]));
+import { destinationGroups } from '../config/trips.ts';
 ---
 
-<section class="band" id="destinations">
-  <h2>Distances et temps de trajet</h2>
-  <p>Au départ de {site.city}. Pour une autre destination, demandez une estimation par téléphone.</p>
-
-  <div class="tables">
-    {
-      destinationGroups.map(({ title, destinations }) => (
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">{title}</th>
-              <th scope="col">Distance</th>
-              <th scope="col">Durée</th>
-            </tr>
-          </thead>
-          <tbody>
-            {destinations.map(({ id, name }) => {
-              const route = routeById.get(id);
-              if (!route) throw new Error(`Trajet absent pour « ${name} » : lancer npm run map.`);
-              return (
-                <tr>
-                  <th scope="row">{name}</th>
-                  <td>{route.km} km</td>
-                  <td>{formatDuration(route.minutes)}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      ))
-    }
+<section class="band split" id="destinations">
+  <h2>Destinations</h2>
+  <div>
+    <p>
+      Quelques exemples ci-dessous, à l’aller comme au retour. D’autres trajets sont possibles, y
+      compris au départ d’une autre région.
+    </p>
+    <dl class="facts">
+      {
+        destinationGroups.map(({ title, names }) => (
+          <div>
+            <dt>{title}</dt>
+            <dd>{names.join(', ')}</dd>
+          </div>
+        ))
+      }
+    </dl>
   </div>
-
-  <p class="source">Durées indicatives, hors circulation. Carte et itinéraires : IGN, Admin Express et BD TOPO, décembre 2026.</p>
 </section>
 
 <style>
-  h2 + p {
-    margin-top: 0.6rem;
-  }
-
-  .tables {
-    display: grid;
-    gap: 2.25rem 4rem;
-    margin-top: 2.25rem;
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    align-self: start;
-    font-variant-numeric: tabular-nums;
-  }
-
-  th,
-  td {
-    padding: 0.6rem 0;
-    border-bottom: 1px solid var(--rule);
-    text-align: left;
-    font-weight: 400;
-    line-height: 1.35;
-  }
-
-  th:not(:first-child),
-  td {
-    width: 5.75rem;
-    text-align: right;
-    white-space: nowrap;
-  }
-
-  thead th {
-    padding-top: 0;
-    border-bottom: 2px solid var(--navy);
-    color: var(--ink-soft);
-    font-size: 1rem;
-    vertical-align: bottom;
-  }
-
-  thead th:first-child {
-    color: var(--navy);
-    font-size: 1.2rem;
-    font-weight: 650;
-  }
-
-  .source {
-    margin-top: 1.5rem;
-    color: var(--ink-soft);
-    font-size: 1rem;
-  }
-
-  @media (min-width: 54rem) {
-    .tables {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  dl {
+    margin-top: 1.75rem;
   }
 </style>

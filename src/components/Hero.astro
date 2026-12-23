@@ -9,8 +9,8 @@ import RouteMap from './RouteMap.astro';
   <div class="copy">
     <h1>Taxi longue distance {atCity(site.city)} et {site.hub}</h1>
     <p>
-      Aéroports, gares, hôpitaux et province, au départ ou à destination de {site.city} et des communes
-      voisines.
+      Aéroports, gares, hôpitaux et province. Départ de {site.city} et des environs, ou de plus loin
+      sur réservation.
     </p>
     <div class="action">
       <CallButton />
@@ -22,7 +22,10 @@ import RouteMap from './RouteMap.astro';
       <li>Carte bancaire acceptée</li>
     </ul>
   </div>
-  <div class="map"><RouteMap /></div>
+  <figure class="map">
+    <RouteMap />
+    <figcaption>Exemples de trajets</figcaption>
+  </figure>
 </section>
 
 <style>
@@ -62,9 +65,20 @@ import RouteMap from './RouteMap.astro';
   }
 
   .map {
-    height: 19.5rem;
+    position: relative;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    margin: 0;
+    height: 21.5rem;
     background: #d5e0ea;
     overflow: hidden;
+  }
+
+  figcaption {
+    padding: 0.3rem var(--gutter);
+    background: #fff;
+    color: var(--ink-soft);
+    font-size: 1rem;
   }
 
   /* Sur mobile, la barre fixe porte déjà le bouton d'appel */
@@ -98,6 +112,13 @@ import RouteMap from './RouteMap.astro';
     .map {
       height: auto;
       contain: size;
+    }
+
+    figcaption {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      padding-inline: 0.8rem;
     }
   }
 </style>
