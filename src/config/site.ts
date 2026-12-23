@@ -4,7 +4,7 @@
  * Une valeur entourée de `todo(...)` est un exemple. Pour la remplir, remplace
  * tout l'appel par la vraie valeur :
  *
- *   city: todo('commune', 'Votre-Ville')   →   city: 'Meaux'
+ *   vat: todo('numéro de TVA', 'FR00…')   →   vat: 'FR12345678901'
  *
  * Tant qu'il reste un `todo`, le site affiche un bandeau « aperçu » et demande
  * à Google de ne pas l'indexer. `npm run check:config` liste ce qui manque.
@@ -18,6 +18,8 @@ export interface SiteConfig {
   /** Commune de rattachement de la licence (ADS). */
   city: string;
   postalCode: string;
+  /** Ville voisine plus connue, celle que les gens tapent dans Google. */
+  hub: string;
   /** Communes proches où il prend souvent des clients. */
   nearbyCities: string[];
   /** Numéro français à 10 chiffres. */
@@ -28,11 +30,22 @@ export interface SiteConfig {
     /** Même information pour Google : https://schema.org/openingHours */
     schema: string;
   };
+  driver: {
+    name: string;
+    experience: string;
+  };
+  vehicle: string;
   legal: {
-    owner: string;
-    status: string;
+    /** Dénomination exacte au registre du commerce. */
+    company: string;
+    form: string;
+    capital: string;
     address: string;
-    siret: string;
+    /** Numéro et ville du greffe, par exemple « 123 456 789 RCS Versailles ». */
+    rcs: string;
+    vat: string;
+    /** Représentant légal, responsable du contenu du site. */
+    director: string;
     /** Hébergeur du site : nom, adresse, téléphone. */
     host: string;
     /** Médiateur de la consommation : nom et site web. */
@@ -48,28 +61,42 @@ function todo<T>(label: string, example: T): T {
 }
 
 export const site: SiteConfig = {
-  url: todo('nom de domaine', 'https://taxi.example'),
-  name: todo('nom commercial', 'Taxi Votre-Ville'),
-  city: todo('commune', 'Votre-Ville'),
-  postalCode: todo('code postal', '00000'),
-  nearbyCities: todo('communes voisines', [
-    'Commune-Nord',
-    'Commune-Est',
-    'Commune-Sud',
-    'Commune-Ouest',
-    'Commune-sur-Seine',
-  ]),
-  // 06 39 98 xx xx : plage réservée par l'Arcep à la fiction, n'appelle personne.
-  phone: todo('téléphone', '0639980000'),
-  hours: todo('horaires', {
-    label: 'Tous les jours, de 6 h à 22 h',
-    schema: 'Mo-Su 06:00-22:00',
-  }),
+  url: todo('nom de domaine', 'https://taxi-correia.fr'),
+  name: 'Taxi Correia Carlos',
+  city: 'Bazoches-sur-Guyonne',
+  postalCode: '78490',
+  hub: 'Montfort-l’Amaury',
+  // Les sept communes limitrophes, puis les plus peuplées à moins de 6 km.
+  nearbyCities: [
+    'Montfort-l’Amaury',
+    'Méré',
+    'Les Mesnuls',
+    'Mareil-le-Guyon',
+    'Le Tremblay-sur-Mauldre',
+    'Saint-Rémy-l’Honoré',
+    'Neauphle-le-Vieux',
+    'Jouars-Pontchartrain',
+    'Neauphle-le-Château',
+    'Villiers-Saint-Frédéric',
+  ],
+  phone: '0607620067',
+  hours: {
+    label: 'Disponible 24 h/24',
+    schema: 'Mo-Su 00:00-23:59',
+  },
+  driver: {
+    name: 'Carlos Correia',
+    experience: 'plus de 30 ans',
+  },
+  vehicle: 'BYD Sealion 7',
   legal: {
-    owner: todo('nom du titulaire', 'Prénom Nom'),
-    status: todo('statut juridique', 'Entrepreneur individuel'),
-    address: todo('adresse professionnelle', 'Adresse, code postal, ville'),
-    siret: todo('SIRET', '000 000 000 00000'),
+    company: 'TAXI CORREIA CARLOS',
+    form: 'SARL',
+    capital: todo('capital social', '… €'),
+    address: '11 chemin du Saint-Sacrement, 78490 Bazoches-sur-Guyonne',
+    rcs: '834 760 555 RCS Versailles',
+    vat: todo('numéro de TVA (calculé depuis le SIREN, à confirmer)', 'FR85 834 760 555'),
+    director: 'Carlos Da Balinha Correia, gérant',
     host: todo('hébergeur', 'Nom, adresse et téléphone de l’hébergeur'),
     mediator: todo('médiateur de la consommation', 'Nom et site web du médiateur'),
   },

@@ -11,6 +11,7 @@ export function localBusiness(site: SiteConfig, description: string) {
     '@type': 'LocalBusiness',
     '@id': `${site.url}/#taxi`,
     name: site.name,
+    legalName: site.legal.company,
     description,
     url: site.url,
     image: `${site.url}/og.png`,

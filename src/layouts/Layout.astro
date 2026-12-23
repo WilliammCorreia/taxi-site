@@ -47,7 +47,7 @@ const isDraft = missingFields.length > 0;
 
     {
       isDraft && (
-        <p class="draft">Aperçu : la commune, le numéro et les horaires affichés sont des exemples.</p>
+        <p class="draft">Aperçu : il reste des informations à compléter avant la mise en ligne.</p>
       )
     }
 
@@ -55,6 +55,7 @@ const isDraft = missingFields.length > 0;
       <a class="name" href="/">{site.name}</a>
       <nav aria-label="Navigation principale">
         <a href="/#trajets">Trajets</a>
+        <a href="/#medical">Trajets médicaux</a>
         <a href="/#reserver">Réserver</a>
         <a href="/#prix">Prix</a>
         <a href="/#zone">Zone</a>

@@ -1,7 +1,9 @@
 ---
 import Booking from '../components/Booking.astro';
 import FinalCall from '../components/FinalCall.astro';
+import Driver from '../components/Driver.astro';
 import Hero from '../components/Hero.astro';
+import Medical from '../components/Medical.astro';
 import Pricing from '../components/Pricing.astro';
 import ServiceArea from '../components/ServiceArea.astro';
 import Services from '../components/Services.astro';
@@ -13,11 +15,13 @@ const place = atCity(site.city);
 ---
 
 <Layout
-  title={`Taxi ${place} : gares, aéroports, longue distance`}
-  description={`Taxi ${place} et dans les communes voisines. Courses locales, gares, Roissy, Orly et longue distance. Réservation par téléphone au ${formatPhone(site.phone)}.`}
+  title={`Taxi conventionné ${place} et ${site.hub}`}
+  description={`Taxi ${place}, près de ${site.hub}. Gares, aéroports, trajets médicaux conventionnés et longue distance, 24 h/24. Réservation au ${formatPhone(site.phone)}.`}
 >
   <Hero />
   <Services />
+  <Medical />
+  <Driver />
   <Booking />
   <Pricing />
   <ServiceArea />

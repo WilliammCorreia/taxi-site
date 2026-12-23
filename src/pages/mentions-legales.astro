@@ -15,12 +15,13 @@ const { legal } = site;
 
     <h2>Éditeur du site</h2>
     <p>
-      {legal.owner}, {legal.status}<br />
-      {legal.address}<br />
-      SIRET : {legal.siret}<br />
+      {legal.company}, {legal.form} au capital de {legal.capital}<br />
+      Siège social : {legal.address}<br />
+      {legal.rcs}<br />
+      TVA intracommunautaire : {legal.vat}<br />
       Téléphone : <span class="phone">{formatPhone(site.phone)}</span>
     </p>
-    <p>Responsable de la publication : {legal.owner}</p>
+    <p>Responsable de la publication : {legal.director}</p>
 
     <h2>Hébergeur</h2>
     <p>{legal.host}</p>
